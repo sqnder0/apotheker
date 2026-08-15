@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beheer - Chemicaliën Catalogus</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login-view" class="login-box hidden">
+  <h1>Beheer inloggen</h1>
+  <p id="login-error" class="error"></p>
+  <form id="login-form">
+    <label for="password">Wachtwoord</label>
+    <input type="password" id="password" required autofocus>
+    <button type="submit">Inloggen</button>
+  </form>
+</div>
+
+<div id="admin-view" class="hidden">
+  <div class="topbar">
+    <h1>Beheer catalogus</h1>
+    <div class="actions">
+      <button id="logout-btn" class="secondary">Uitloggen</button>
+    </div>
+  </div>
+
+  <main>
+    <p class="section-title">Nieuw product</p>
+    <div class="admin-card">
+      <p id="form-error" class="error"></p>
+      <form id="product-form">
+        <input type="hidden" id="product-id">
+        <div class="form-grid">
+          <div>
+            <label for="name">Naam</label>
+            <input type="text" id="name" required>
+          </div>
+          <div>
+            <label for="formula">Chemische formule</label>
+            <input type="text" id="formula" required>
+          </div>
+          <div>
+            <label for="phone">Telefoonnummer</label>
+            <input type="text" id="phone" placeholder="+32 4xx xx xx xx" required>
+          </div>
+          <div class="full">
+            <label for="description">Beschrijving (wat het doet)</label>
+            <textarea id="description" required></textarea>
+          </div>
+        </div>
+        <button type="submit" id="submit-btn">Product toevoegen</button>
+        <button type="button" id="cancel-edit-btn" class="secondary hidden">Annuleren</button>
+      </form>
+    </div>
+
+    <p class="section-title">Producten (<span id="count">0</span>)</p>
+    <div id="product-list"></div>
+
+    <p class="section-title">Beheerwachtwoord wijzigen</p>
+    <div class="admin-card">
+      <p id="password-error" class="error"></p>
+      <form id="password-form">
+        <label for="new-password">Nieuw wachtwoord (min. 6 tekens)</label>
+        <input type="password" id="new-password" required minlength="6">
+        <button type="submit">Wachtwoord wijzigen</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
